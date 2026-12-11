@@ -1,10 +1,10 @@
 # Software FJ — Sistema Integral de Gestión de Clientes, Servicios y Reservas
 
-**Universidad Nacional Abierta y a Distancia – UNAD**
-Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI)
+**Universidad Nacional Abierta y a Distancia – UNAD**<br>
+Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI)<br>
 Curso **Programación (213023)** · Grupo 157 · Fase 4 – Componente práctico – Prácticas simuladas
 
-**Estudiante:** Johan Camilo Osorio Bernate
+**Estudiante:** Johan Camilo Osorio Bernate<br>
 **Tutor:** Johnny Alirio Blanquicett Cardona
 
 ---
@@ -81,7 +81,7 @@ Resultado: **7 operaciones exitosas y 13 errores controlados; la aplicación nun
 ## Estructura del repositorio
 
 ```
-├── Software_FJ_Fase4.ipynb   # Notebook con todo el código documentado y ejecutado
+├── Software_FJ_Fase4.ipynb   # Notebook con el código comentado línea a línea y ya ejecutado
 ├── software_fj.log           # Log generado por la última ejecución
 └── README.md
 ```
