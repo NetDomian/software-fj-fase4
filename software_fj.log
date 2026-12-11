@@ -1,0 +1,73 @@
+2026-12-11 10:55:27 | INFO     | === Inicio de la aplicación Software FJ ===
+2026-12-11 10:55:27 | INFO     | Descuento de fidelidad aplicado a Prueba Uno
+2026-12-11 10:55:27 | INFO     | Operación 01: Registrar cliente válido: Ana Gómez
+2026-12-11 10:55:27 | INFO     | Cliente registrado: CLI-001 | Ana Gómez | Doc. ******4321 | ana.gomez@correo.com
+2026-12-11 10:55:27 | INFO     | Operación 02: Registrar cliente válido: Carlos Pérez
+2026-12-11 10:55:27 | INFO     | Cliente registrado: CLI-002 | Carlos Pérez | Doc. ****4567 | cperez@empresa.co
+2026-12-11 10:55:27 | INFO     | Operación 03: Registrar cliente con correo inválido
+2026-12-11 10:55:27 | ERROR    | Operación 03 falló -> ClienteInvalidoError: [FJ-102] Correo inválido: 'luisa.correo.com'
+2026-12-11 10:55:27 | INFO     | Operación 04: Registrar cliente sin documento
+2026-12-11 10:55:27 | ERROR    | Operación 04 falló -> ParametroFaltanteError: [FJ-101] Falta el parámetro obligatorio 'documento'
+2026-12-11 10:55:27 | INFO     | Operación 05: Registrar cliente con documento repetido
+2026-12-11 10:55:27 | ERROR    | Operación 05 falló -> OperacionNoPermitidaError: [FJ-302] Ya existe un cliente con documento 1037654321
+2026-12-11 10:55:27 | INFO     | Operación 06: Crear sala de juntas
+2026-12-11 10:55:27 | INFO     | Servicio creado: SRV-001 | Sala 'Sala Juntas' | 25 personas | $60,000/hora
+2026-12-11 10:55:27 | INFO     | Operación 07: Crear alquiler de portátiles
+2026-12-11 10:55:27 | INFO     | Servicio creado: SRV-002 | Equipo 'Portátil' | stock 8 | $45,000/día
+2026-12-11 10:55:27 | INFO     | Operación 08: Crear asesoría en ciberseguridad
+2026-12-11 10:55:27 | INFO     | Servicio creado: SRV-003 | Asesoría 'Asesoría Ciberseguridad' (Seguridad informática) | $120,000/hora
+2026-12-11 10:55:27 | INFO     | Operación 09: Crear servicio con tarifa no numérica
+2026-12-11 10:55:27 | ERROR    | Operación 09 falló -> ParametroServicioError: [FJ-202] La tarifa 'cien mil' no es numérica -> causado por ValueError: could not convert string to float: 'cien mil'
+2026-12-11 10:55:27 | INFO     | Operación 10: Crear servicio de tipo inexistente
+2026-12-11 10:55:27 | ERROR    | Operación 10 falló -> ServicioError: [FJ-200] Tipo de servicio 'transporte' no existe. Opciones: ['sala', 'equipo', 'asesoria'] -> causado por KeyError: 'transporte'
+2026-12-11 10:55:27 | INFO     | Operación 11: Reserva de sala para 22 personas (crear, confirmar y procesar)
+2026-12-11 10:55:27 | INFO     | Reserva RES-001 creada: Ana Gómez -> Sala Juntas
+2026-12-11 10:55:27 | INFO     | Reserva RES-001: PENDIENTE -> CONFIRMADA
+2026-12-11 10:55:27 | INFO     | Reserva RES-001: CONFIRMADA -> PROCESADA
+2026-12-11 10:55:27 | INFO     | Reserva RES-001 procesada por $212,058.00
+2026-12-11 10:55:27 | DEBUG    | Intento de procesamiento de RES-001 finalizado (estado: PROCESADA)
+2026-12-11 10:55:27 | INFO     | Operación 12: Reservar sala para 40 personas (capacidad 25)
+2026-12-11 10:55:27 | ERROR    | Operación 12 falló -> ReservaInvalidaError: [FJ-301] No se pudo crear la reserva de 'Sala Juntas' -> causado por ParametroServicioError: [FJ-202] 40 personas superan la capacidad de la sala (25)
+2026-12-11 10:55:27 | INFO     | Operación 13: Confirmar asesoría cuando el servicio no está disponible
+2026-12-11 10:55:27 | INFO     | Reserva RES-002 creada: Carlos Pérez -> Asesoría Ciberseguridad
+2026-12-11 10:55:27 | INFO     | Servicio 'Asesoría Ciberseguridad' ahora está NO DISPONIBLE
+2026-12-11 10:55:27 | INFO     | Reserva RES-002: PENDIENTE -> CANCELADA
+2026-12-11 10:55:27 | INFO     | Servicio 'Asesoría Ciberseguridad' ahora está DISPONIBLE
+2026-12-11 10:55:27 | ERROR    | Operación 13 falló -> ReservaError: [FJ-300] Reserva RES-002 cancelada al confirmar -> causado por ServicioNoDisponibleError: [FJ-201] El servicio 'Asesoría Ciberseguridad' no está disponible
+2026-12-11 10:55:27 | INFO     | Operación 14: Cancelar alquiler de portátiles y luego intentar procesarlo
+2026-12-11 10:55:27 | INFO     | Reserva RES-003 creada: Carlos Pérez -> Portátil
+2026-12-11 10:55:27 | INFO     | Reserva RES-003: PENDIENTE -> CONFIRMADA
+2026-12-11 10:55:27 | INFO     | Reserva RES-003: CONFIRMADA -> CANCELADA
+2026-12-11 10:55:27 | INFO     | Reserva RES-003 cancelada. Motivo: El cliente cambió de fecha
+2026-12-11 10:55:27 | ERROR    | Operación 14 falló -> OperacionNoPermitidaError: [FJ-302] Solo se procesan reservas CONFIRMADAS (RES-003 está CANCELADA)
+2026-12-11 10:55:27 | INFO     | Operación 15: Procesar alquiler con descuento del 120 %
+2026-12-11 10:55:27 | INFO     | Reserva RES-004 creada: Ana Gómez -> Portátil
+2026-12-11 10:55:27 | INFO     | Reserva RES-004: PENDIENTE -> CONFIRMADA
+2026-12-11 10:55:27 | DEBUG    | Intento de procesamiento de RES-004 finalizado (estado: CONFIRMADA)
+2026-12-11 10:55:27 | ERROR    | Operación 15 falló -> ReservaError: [FJ-300] No se pudo procesar la reserva RES-004 -> causado por CalculoInconsistenteError: [FJ-400] Descuento inválido: 120% (debe ser menor al 100 %)
+2026-12-11 10:55:27 | INFO     | Operación 16: Asesoría nivel avanzado con código promocional
+2026-12-11 10:55:27 | INFO     | Reserva RES-005 creada: Carlos Pérez -> Asesoría Ciberseguridad
+2026-12-11 10:55:27 | INFO     | Reserva RES-005: PENDIENTE -> CONFIRMADA
+2026-12-11 10:55:27 | INFO     | Reserva RES-005: CONFIRMADA -> PROCESADA
+2026-12-11 10:55:27 | INFO     | Reserva RES-005 procesada por $428,400.00
+2026-12-11 10:55:27 | DEBUG    | Intento de procesamiento de RES-005 finalizado (estado: PROCESADA)
+2026-12-11 10:55:27 | INFO     | Reserva RES-005: total con código FJ2026 = $364,140.00
+2026-12-11 10:55:27 | INFO     | Operación 17: Reservar con un documento no registrado
+2026-12-11 10:55:27 | ERROR    | Operación 17 falló -> ValidacionError: [FJ-100] No existe un cliente con documento 999999999
+2026-12-11 10:55:27 | INFO     | Operación 18: Reservar sala con duración 'dos horas'
+2026-12-11 10:55:27 | ERROR    | Operación 18 falló -> ReservaInvalidaError: [FJ-301] No se pudo crear la reserva de 'Sala Juntas' -> causado por ParametroServicioError: [FJ-202] 'duración (horas)' debe ser numérico (recibido 'dos horas') -> causado por ValueError: could not convert string to float: 'dos horas'
+2026-12-11 10:55:27 | INFO     | Operación 19: Llamar un método que no existe (error inesperado)
+2026-12-11 10:55:27 | CRITICAL | Operación 19 error inesperado -> AttributeError: 'AlquilerEquipo' object has no attribute 'reservar_ya'
+Traceback (most recent call last):
+  File "/tmp/ipykernel_608/607996299.py", line 70, in ejecutar
+    resultado = operacion(*args, **kwargs)
+  File "/tmp/ipykernel_608/2479099836.py", line 20, in <lambda>
+    s.ejecutar(19, "Llamar un método que no existe (error inesperado)", lambda: s.buscar_servicio("Portátil").reservar_ya())
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'AlquilerEquipo' object has no attribute 'reservar_ya'
+2026-12-11 10:55:27 | INFO     | Operación 20: Confirmar dos veces la misma reserva
+2026-12-11 10:55:27 | INFO     | Reserva RES-006 creada: Ana Gómez -> Sala Juntas
+2026-12-11 10:55:27 | INFO     | Reserva RES-006: PENDIENTE -> CONFIRMADA
+2026-12-11 10:55:27 | ERROR    | Operación 20 falló -> OperacionNoPermitidaError: [FJ-302] No se puede confirmar la reserva RES-006 en estado CONFIRMADA
+2026-12-11 10:55:27 | INFO     | Fin de la simulación: 7 éxitos, 13 errores controlados, ingresos $640,458.00
+2026-12-11 10:55:27 | INFO     | === Fin de la aplicación Software FJ ===
